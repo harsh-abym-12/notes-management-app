@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppShell } from "@/components/app-shell";
+import Script from "next/script";
 import "./globals.css";
+// sdasd
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full">
         <AppShell>{children}</AppShell>
+        <Script
+          src="https://cdn.digitalanumati.com/uat/v1/anumati-dpdp-consent-v1.js"
+          strategy="afterInteractive"
+          data-site-key="APP_notes-website_1798615804519"
+          application-id="8fe31194-1671-442a-bff0-a62b53dba6f5"
+        />
       </body>
-    </html>
+    </html >
   );
 }

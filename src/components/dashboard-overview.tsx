@@ -12,7 +12,7 @@ function formatDate(value: string) {
 }
 
 export function DashboardOverview() {
-  const { notes } = useNotes();
+  const { notes, storageError } = useNotes();
   const recentNotes = useMemo(
     () =>
       [...notes]
@@ -42,6 +42,14 @@ export function DashboardOverview() {
 
   return (
     <>
+      {storageError && (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {storageError}
+        </p>
+      )}
       <section
         aria-label="Notes overview"
         className="grid gap-4 sm:grid-cols-2"

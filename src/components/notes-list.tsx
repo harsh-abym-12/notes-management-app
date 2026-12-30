@@ -13,7 +13,7 @@ function isNoteCategory(value: string): value is NoteCategory {
 }
 
 export function NotesList() {
-  const { notes, notice, clearNotice, deleteNote } = useNotes();
+  const { notes, storageError, notice, clearNotice, deleteNote } = useNotes();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<NoteCategory | "all">("all");
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -87,6 +87,14 @@ export function NotesList() {
           {deleteError}
         </p>
       )}
+      {storageError && (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {storageError}
+        </p>
+      )}
 
       <section
         aria-label="Search and filter notes"
@@ -127,7 +135,7 @@ export function NotesList() {
         </label>
       </section>
 
-      {notes.length === 0 ? (
+      {storageError ? null : notes.length === 0 ? (
         <section className="rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm">
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-slate-50 text-slate-400">
             <FileText size={22} aria-hidden="true" />
