@@ -34,7 +34,13 @@ export function Navigation() {
   const pathname = usePathname();
   const { user, isReady } = useAuth();
 
-  if (!isReady || !user || pathname === "/login" || pathname === "/signup") {
+  if (
+    !isReady ||
+    !user ||
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname === "/signup"
+  ) {
     return null;
   }
 

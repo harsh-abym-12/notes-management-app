@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 
-const publicPaths = new Set(["/login", "/signup"]);
+const publicPaths = new Set(["/", "/login", "/signup"]);
 
 export function ProtectedRoute({ children }: { children: ReactNode }) {
   const pathname = usePathname();
